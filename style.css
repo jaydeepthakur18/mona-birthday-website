@@ -74,6 +74,7 @@ button {
   font-weight: 600;
   box-shadow: 0 7px 20px #e45d9d55;
   transition: 0.3s;
+  margin: 6px;
 }
 
 .main-btn:hover {
@@ -155,6 +156,47 @@ button:disabled {
   animation: pulse 1.5s infinite;
 }
 
+/* Voice Message */
+
+.voice-section {
+  background: linear-gradient(135deg, #fff0f6, #ffe0ed);
+}
+
+.voice-card {
+  max-width: 450px;
+  margin: 30px auto 0;
+  padding: 35px 25px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #d88bb533;
+  transition: 0.4s;
+}
+
+.voice-card:hover {
+  transform: translateY(-6px);
+}
+
+.voice-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: pulse 2s infinite;
+}
+
+.voice-card h3 {
+  color: #c34c91;
+  margin-bottom: 12px;
+}
+
+.voice-card p {
+  color: #98768b;
+  margin-bottom: 15px;
+}
+
+.voice-status {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
 /* Gallery */
 
 .gallery {
@@ -168,7 +210,7 @@ button:disabled {
 
 .gallery img {
   width: 250px;
-  height: 300px;
+  height: 400px;
   object-fit: cover;
   border-radius: 18px;
   box-shadow: 0 8px 20px #0002;
@@ -233,13 +275,55 @@ button:disabled {
   transition: 1s;
 }
 
+/* Animated Candle */
+
 .candle {
   position: absolute;
   top: -20px;
-  font-size: 27px;
   z-index: 4;
-  animation: candleGlow 1s infinite alternate;
+  width: 18px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   transition: 0.5s;
+}
+
+.candle-stick {
+  width: 11px;
+  height: 32px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 4px,
+    #ed65a6 4px,
+    #ed65a6 8px
+  );
+  border-radius: 3px;
+}
+
+.candle-flame {
+  position: absolute;
+  top: -4px;
+  width: 14px;
+  height: 20px;
+  background: linear-gradient(
+    to top,
+    #ff7300,
+    #ffcc00,
+    #fff4b0
+  );
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  box-shadow: 0 0 12px #ffae00, 0 0 25px #ffca55;
+  animation: candleGlow 0.6s infinite alternate;
+}
+
+.cake-container.blown .candle-flame {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0);
+  transition: 0.3s;
 }
 
 .cake-plate {
@@ -568,10 +652,12 @@ footer {
 @keyframes candleGlow {
   from {
     filter: drop-shadow(0 0 2px orange);
+    opacity: 0.85;
   }
 
   to {
     filter: drop-shadow(0 0 12px orange);
+    opacity: 1;
   }
 }
 
@@ -621,6 +707,15 @@ footer {
 
   .letter {
     padding: 20px;
+  }
+
+  .voice-card {
+    padding: 28px 15px;
+  }
+
+  .main-btn {
+    max-width: 100%;
+    font-size: 13px;
   }
 
 }

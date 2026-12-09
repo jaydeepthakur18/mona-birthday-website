@@ -1,16 +1,25 @@
 
-// Music
+// Background Music
 const music = document.getElementById("birthdayMusic");
 const musicBtn = document.getElementById("musicBtn");
 
 let musicPlaying = false;
 
+// Personal Voice Message
+const voiceMessage = document.getElementById("voiceMessage");
+const voiceButton = document.getElementById("voiceButton");
+const voiceStatus = document.getElementById("voiceStatus");
+
+let voicePlaying = false;
+
 // Cake
 const cake = document.getElementById("birthdayCake");
 const cutButton = document.getElementById("cutButton");
+const blowButton = document.getElementById("blowButton");
 const cakeMessage = document.getElementById("cakeMessage");
 
 let cakeCut = false;
+let candlesBlown = false;
 let letterOpened = false;
 
 
@@ -29,6 +38,8 @@ musicBtn.addEventListener("click", async () => {
 
       musicBtn.innerText = "🎵 Try Again";
 
+      alert("Please check your birthday.mp3 file in the music folder.");
+
     }
 
   } else {
@@ -43,10 +54,73 @@ musicBtn.addEventListener("click", async () => {
 });
 
 
+// Personal Voice Message Play / Pause
+async function playVoiceMessage() {
+
+  if (!voicePlaying) {
+
+    try {
+
+      await voiceMessage.play();
+
+      voicePlaying = true;
+
+      voiceButton.innerText = "⏸ Pause Voice Message";
+
+      voiceStatus.innerText = "Playing your special message... ❤️";
+
+    } catch (error) {
+
+      voiceStatus.innerText = "Voice recording not found!";
+
+      alert("Please add voice-message.mp3 inside your music folder.");
+
+    }
+
+  } else {
+
+    voiceMessage.pause();
+
+    voicePlaying = false;
+
+    voiceButton.innerText = "▶ Play My Voice Message";
+
+    voiceStatus.innerText = "Message paused. 💗";
+
+  }
+
+}
+
+
+// Voice Message Ended
+voiceMessage.addEventListener("ended", () => {
+
+  voicePlaying = false;
+
+  voiceButton.innerText = "▶ Play My Voice Message";
+
+  voiceStatus.innerText = "Hope you liked my message! ❤️";
+
+});
+
+
+// Voice Message Error
+voiceMessage.addEventListener("error", () => {
+
+  voicePlaying = false;
+
+  voiceButton.innerText = "▶ Play My Voice Message";
+
+  voiceStatus.innerText = "Please check the voice recording file.";
+
+});
+
+
 // Welcome Surprise
 function startSurprise() {
 
   celebrate();
+
   createHearts(20);
 
   document.getElementById("wishes").scrollIntoView({
@@ -58,6 +132,7 @@ function startSurprise() {
     music.play().then(() => {
 
       musicPlaying = true;
+
       musicBtn.innerText = "⏸ Pause Music";
 
     }).catch(() => {
@@ -71,6 +146,31 @@ function startSurprise() {
 }
 
 
+// Blow the Candles
+function blowCandles() {
+
+  if (candlesBlown) return;
+
+  candlesBlown = true;
+
+  cake.classList.add("blown");
+
+  blowButton.innerText = "✨ Candles Blown!";
+
+  blowButton.disabled = true;
+
+  cakeMessage.innerText =
+    "✨ Your wish is made! Happy Birthday Mona! 🎉❤️";
+
+  cakeMessage.classList.remove("hidden");
+
+  celebrate();
+
+  createHearts(40);
+
+}
+
+
 // Cake Cutting
 function cutCake() {
 
@@ -80,12 +180,17 @@ function cutCake() {
 
   cake.classList.add("cut");
 
+  cakeMessage.innerText =
+    "🎉 Yay! Happy Birthday Mona! Let's enjoy the cake! 🍰";
+
   cakeMessage.classList.remove("hidden");
 
   cutButton.innerText = "Cake Successfully Cut! 🎉";
+
   cutButton.disabled = true;
 
   celebrate();
+
   createHearts(30);
 
 }
@@ -117,9 +222,11 @@ function openGift(number) {
     .querySelector("button");
 
   button.innerText = "Opened! ❤️";
+
   button.disabled = true;
 
   celebrate();
+
   createHearts(25);
 
 }
@@ -204,6 +311,7 @@ function createHeart(x, y) {
   ];
 
   heart.style.left = x + "px";
+
   heart.style.top = y + "px";
 
   heart.style.fontSize = (15 + Math.random() * 18) + "px";
@@ -283,6 +391,7 @@ function createSparkle(x, y) {
   sparkle.innerText = "✨";
 
   sparkle.style.left = x + "px";
+
   sparkle.style.top = y + "px";
 
   document.body.appendChild(sparkle);
