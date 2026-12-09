@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe0ed">
+  <title>Happy Birthday Mona ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="birthdayMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
+  <!-- Welcome Section -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+      <span class="small-text">A SPECIAL DAY FOR SOMEONE SPECIAL</span>
+
+      <h1>Happy Birthday <span>Mona!</span> 🎂</h1>
+
+      <p>
+        Today is all about you.
+        Make a wish and enjoy your special day! 💗
+      </p>
+
+      <button class="main-btn" onclick="startSurprise()">
+        Open Your Surprise ✨
+      </button>
+    </div>
+
+    <div class="balloon balloon1">🎈</div>
+    <div class="balloon balloon2">🎈</div>
+    <div class="balloon balloon3">🎈</div>
+    <div class="balloon balloon4">🎈</div>
+
+  </section>
+
+  <!-- Birthday Message -->
+  <section class="section card" id="wishes">
+
+    <h2>A Little Message For You 💗</h2>
+
+    <p class="wish-text">
+      Dear Mona, may your birthday be filled with happiness,
+      beautiful memories, endless smiles and lots of love.
+      You deserve all the wonderful things in life! ❤️
+    </p>
+
+    <div class="heart-big">💖</div>
+
+  </section>
+
+  <!-- Photo Gallery -->
+  <section class="section">
+
+    <h2>Beautiful Memories 📸</h2>
+
+    <p class="subtitle">
+      Some moments deserve to be remembered forever.
+    </p>
+
+    <div class="gallery">
+
+      <img src="./monaa.png.jpeg" alt="Memory 1">
+      <img src="./monaa1.png.jpeg" alt="Memory 2">
+      <img src="./mona2.png.jpeg" alt="Memory 3">
+
+    </div>
+
+    <p class="subtitle gallery-caption">
+      Little moments, big memories, endless happiness. 🌸
+    </p>
+
+  </section>
+
+  <!-- Cake Cutting -->
+  <section class="section card cake-section">
+
+    <h2>Time to Cut the Cake! 🎂</h2>
+
+    <p>Make a wish, Mona! 💗</p>
+
+    <div class="cake-container" id="birthdayCake">
+
+      <div class="candle">🕯️</div>
+      <div class="cake-top">🍒</div>
+
+      <div class="cake-art">
+        <div class="cake-cream"></div>
+        <div class="cake-layer"></div>
+        <div class="cake-base"></div>
+      </div>
+
+      <div class="cake-plate"></div>
+
+    </div>
+
+    <button class="main-btn" id="cutButton" onclick="cutCake()">
+      🔪 Cut the Cake!
+    </button>
+
+    <h2 id="cakeMessage" class="hidden">
+      🎉 Yay! Happy Birthday Mona! 🍰
+    </h2>
+
+  </section>
+
+  <!-- Gifts Section -->
+  <section class="section">
+
+    <h2>Special Gifts For You 🎁</h2>
+
+    <p class="subtitle">
+      Click each gift to unlock your surprise! 💗
+    </p>
+
+    <div class="gift-container">
+
+      <!-- Gift 1 -->
+      <div class="gift-card">
+
+        <div class="gift-icon">
+          <span id="giftBox1">🎁</span>
+
+          <img
+            id="giftImage1"
+            src="./choclate.png"
+            alt="Chocolate gift"
+            class="hidden"
+          >
+        </div>
+
+        <h3>Surprise 1 </h3>
+
+        <p id="giftMessage1" class="hidden">
+          A sweet chocolate surprise for you! 🍫
+        </p>
+
+        <button onclick="openGift(1)">
+          Open Gift 🎁
+        </button>
+
+      </div>
+
+      <!-- Gift 2 -->
+      <div class="gift-card">
+
+        <div class="gift-icon">
+          <span id="giftBox2">🎁</span>
+
+          <img
+            id="giftImage2"
+            src="./full.png"
+            alt="Beautiful flowers"
+            class="hidden"
+          >
+        </div>
+
+        <h3>Surprise 2 </h3>
+
+        <p id="giftMessage2" class="hidden">
+          Beautiful flowers to make your day special! 💐
+        </p>
+
+        <button onclick="openGift(2)">
+          Open Gift 🎁
+        </button>
+
+      </div>
+
+     
+
+  </section>
+
+  <!-- Secret Letter -->
+  <section class="section card letter-section">
+
+    <h2>A Secret wishes For You 💌</h2>
+
+    <p>There is something special waiting inside...</p>
+
+    <div
+      class="envelope"
+      id="envelope"
+      onclick="openLetter()"
+    >
+
+      <div class="envelope-heart">💗</div>
+      <span>Tap to Open</span>
+
+    </div>
+
+    <div class="letter hidden" id="letter">
+
+      <h3>Dear Mona ❤️</h3>
+
+      <p id="typedMessage"></p>
+
+      <p>With lots of love and best wishes! 💗</p>
+
+    </div>
+
+  </section>
+
+  <!-- Finale -->
+  <section class="final-section">
+
+    <div class="final-content">
+
+     <h1>Wishing You Endless Happiness, Mona! 🎂💗</h1>
+
+      <p>
+        Keep smiling, keep shining and never stop being amazing.
+      </p>
+
+      <button class="main-btn" onclick="grandFinale()">
+        Celebrate Again 🎉
+      </button>
+
+      <h2>Happy Birthday! 🎂</h2>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Made with ❤️ Just For Mona
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
